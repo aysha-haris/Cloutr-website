@@ -24,3 +24,46 @@ export interface AffiliateLinkInput {
   price?: number | null;
 }
 
+export interface ProductOverride {
+  productId: number;
+  /** @nullable */
+  title?: string | null;
+  /** @nullable */
+  category?: string | null;
+  /** @nullable */
+  imageUrl?: string | null;
+  /** @nullable */
+  updatedAt?: string | null;
+}
+
+export interface ProductOverrideInput {
+  /** @nullable */
+  title?: string | null;
+  /** @nullable */
+  category?: string | null;
+  /** @nullable */
+  imageUrl?: string | null;
+}
+
+export interface Category {
+  id: string;
+  name: string;
+  /** @nullable */
+  description?: string | null;
+  /** @nullable */
+  imageUrl?: string | null;
+  sortOrder?: number;
+  /** @nullable */
+  updatedAt?: string | null;
+}
+
+export interface CategoryInput {
+  /** @minLength 1 */
+  name: string;
+  /** @nullable */
+  description?: string | null;
+  /** @nullable */
+  imageUrl?: string | null;
+  sortOrder?: number;
+}
+

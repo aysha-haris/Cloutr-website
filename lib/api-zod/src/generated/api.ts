@@ -56,3 +56,95 @@ export const DeleteAffiliateLinkParams = zod.object({
 })
 
 
+/**
+ * @summary Get all product overrides
+ */
+export const GetProductOverridesResponseItem = zod.object({
+  "productId": zod.number(),
+  "title": zod.string().nullish(),
+  "category": zod.string().nullish(),
+  "imageUrl": zod.string().nullish(),
+  "updatedAt": zod.string().nullish()
+})
+export const GetProductOverridesResponse = zod.array(GetProductOverridesResponseItem)
+
+
+/**
+ * @summary Upsert product override (name, category, image)
+ */
+export const UpsertProductOverrideParams = zod.object({
+  "productId": zod.coerce.number()
+})
+
+export const UpsertProductOverrideBody = zod.object({
+  "title": zod.string().nullish(),
+  "category": zod.string().nullish(),
+  "imageUrl": zod.string().nullish()
+})
+
+export const UpsertProductOverrideResponse = zod.object({
+  "productId": zod.number(),
+  "title": zod.string().nullish(),
+  "category": zod.string().nullish(),
+  "imageUrl": zod.string().nullish(),
+  "updatedAt": zod.string().nullish()
+})
+
+
+/**
+ * @summary Remove product override
+ */
+export const DeleteProductOverrideParams = zod.object({
+  "productId": zod.coerce.number()
+})
+
+
+/**
+ * @summary Get all categories
+ */
+export const GetCategoriesResponseItem = zod.object({
+  "id": zod.string(),
+  "name": zod.string(),
+  "description": zod.string().nullish(),
+  "imageUrl": zod.string().nullish(),
+  "sortOrder": zod.number().optional(),
+  "updatedAt": zod.string().nullish()
+})
+export const GetCategoriesResponse = zod.array(GetCategoriesResponseItem)
+
+
+/**
+ * @summary Upsert a category
+ */
+export const UpsertCategoryParams = zod.object({
+  "categoryId": zod.coerce.string()
+})
+
+
+
+
+export const UpsertCategoryBody = zod.object({
+  "name": zod.string().min(1),
+  "description": zod.string().nullish(),
+  "imageUrl": zod.string().nullish(),
+  "sortOrder": zod.number().optional()
+})
+
+export const UpsertCategoryResponse = zod.object({
+  "id": zod.string(),
+  "name": zod.string(),
+  "description": zod.string().nullish(),
+  "imageUrl": zod.string().nullish(),
+  "sortOrder": zod.number().optional(),
+  "updatedAt": zod.string().nullish()
+})
+
+
+/**
+ * @summary Delete a category
+ */
+export const DeleteCategoryParams = zod.object({
+  "categoryId": zod.coerce.string()
+})
+
+

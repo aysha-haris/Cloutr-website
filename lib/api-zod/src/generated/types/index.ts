@@ -8,4 +8,8 @@
 
 export * from './affiliateLink';
 export * from './affiliateLinkInput';
+export * from './category';
+export * from './categoryInput';
 export * from './healthStatus';
+export * from './productOverride';
+export * from './productOverrideInput';

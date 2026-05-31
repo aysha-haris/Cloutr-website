@@ -22,7 +22,11 @@ import type {
 import type {
   AffiliateLink,
   AffiliateLinkInput,
-  HealthStatus
+  Category,
+  CategoryInput,
+  HealthStatus,
+  ProductOverride,
+  ProductOverrideInput
 } from './api.schemas';
 
 import { customFetch } from '../custom-fetch';
@@ -331,5 +335,443 @@ export const useDeleteAffiliateLink = <TError = ErrorType<void>,
         TContext
       > => {
       return useMutation(getDeleteAffiliateLinkMutationOptions(options));
+    }
+
+export const getGetProductOverridesUrl = () => {
+
+
+
+
+  return `/api/products`
+}
+
+/**
+ * @summary Get all product overrides
+ */
+export const getProductOverrides = async ( options?: RequestInit): Promise<ProductOverride[]> => {
+
+  return customFetch<ProductOverride[]>(getGetProductOverridesUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetProductOverridesQueryKey = () => {
+    return [
+    `/api/products`
+    ] as const;
+    }
+
+
+export const getGetProductOverridesQueryOptions = <TData = Awaited<ReturnType<typeof getProductOverrides>>, TError = ErrorType<unknown>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getProductOverrides>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetProductOverridesQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getProductOverrides>>> = ({ signal }) => getProductOverrides({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getProductOverrides>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetProductOverridesQueryResult = NonNullable<Awaited<ReturnType<typeof getProductOverrides>>>
+export type GetProductOverridesQueryError = ErrorType<unknown>
+
+
+/**
+ * @summary Get all product overrides
+ */
+
+export function useGetProductOverrides<TData = Awaited<ReturnType<typeof getProductOverrides>>, TError = ErrorType<unknown>>(
+  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getProductOverrides>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetProductOverridesQueryOptions(options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
+export const getUpsertProductOverrideUrl = (productId: number,) => {
+
+
+
+
+  return `/api/products/${productId}`
+}
+
+/**
+ * @summary Upsert product override (name, category, image)
+ */
+export const upsertProductOverride = async (productId: number,
+    productOverrideInput: ProductOverrideInput, options?: RequestInit): Promise<ProductOverride> => {
+
+  return customFetch<ProductOverride>(getUpsertProductOverrideUrl(productId),
+  {
+    ...options,
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      productOverrideInput,)
+  }
+);}
+
+
+
+
+export const getUpsertProductOverrideMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof upsertProductOverride>>, TError,{productId: number;data: BodyType<ProductOverrideInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof upsertProductOverride>>, TError,{productId: number;data: BodyType<ProductOverrideInput>}, TContext> => {
+
+const mutationKey = ['upsertProductOverride'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof upsertProductOverride>>, {productId: number;data: BodyType<ProductOverrideInput>}> = (props) => {
+          const {productId,data} = props ?? {};
+
+          return  upsertProductOverride(productId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type UpsertProductOverrideMutationResult = NonNullable<Awaited<ReturnType<typeof upsertProductOverride>>>
+    export type UpsertProductOverrideMutationBody = BodyType<ProductOverrideInput>
+    export type UpsertProductOverrideMutationError = ErrorType<void>
+
+    /**
+ * @summary Upsert product override (name, category, image)
+ */
+export const useUpsertProductOverride = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof upsertProductOverride>>, TError,{productId: number;data: BodyType<ProductOverrideInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof upsertProductOverride>>,
+        TError,
+        {productId: number;data: BodyType<ProductOverrideInput>},
+        TContext
+      > => {
+      return useMutation(getUpsertProductOverrideMutationOptions(options));
+    }
+
+export const getDeleteProductOverrideUrl = (productId: number,) => {
+
+
+
+
+  return `/api/products/${productId}`
+}
+
+/**
+ * @summary Remove product override
+ */
+export const deleteProductOverride = async (productId: number, options?: RequestInit): Promise<void> => {
+
+  return customFetch<void>(getDeleteProductOverrideUrl(productId),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+
+export const getDeleteProductOverrideMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteProductOverride>>, TError,{productId: number}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof deleteProductOverride>>, TError,{productId: number}, TContext> => {
+
+const mutationKey = ['deleteProductOverride'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof deleteProductOverride>>, {productId: number}> = (props) => {
+          const {productId} = props ?? {};
+
+          return  deleteProductOverride(productId,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type DeleteProductOverrideMutationResult = NonNullable<Awaited<ReturnType<typeof deleteProductOverride>>>
+
+    export type DeleteProductOverrideMutationError = ErrorType<void>
+
+    /**
+ * @summary Remove product override
+ */
+export const useDeleteProductOverride = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteProductOverride>>, TError,{productId: number}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof deleteProductOverride>>,
+        TError,
+        {productId: number},
+        TContext
+      > => {
+      return useMutation(getDeleteProductOverrideMutationOptions(options));
+    }
+
+export const getGetCategoriesUrl = () => {
+
+
+
+
+  return `/api/categories`
+}
+
+/**
+ * @summary Get all categories
+ */
+export const getCategories = async ( options?: RequestInit): Promise<Category[]> => {
+
+  return customFetch<Category[]>(getGetCategoriesUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetCategoriesQueryKey = () => {
+    return [
+    `/api/categories`
+    ] as const;
+    }
+
+
+export const getGetCategoriesQueryOptions = <TData = Awaited<ReturnType<typeof getCategories>>, TError = ErrorType<unknown>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getCategories>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetCategoriesQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getCategories>>> = ({ signal }) => getCategories({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getCategories>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetCategoriesQueryResult = NonNullable<Awaited<ReturnType<typeof getCategories>>>
+export type GetCategoriesQueryError = ErrorType<unknown>
+
+
+/**
+ * @summary Get all categories
+ */
+
+export function useGetCategories<TData = Awaited<ReturnType<typeof getCategories>>, TError = ErrorType<unknown>>(
+  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getCategories>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetCategoriesQueryOptions(options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
+export const getUpsertCategoryUrl = (categoryId: string,) => {
+
+
+
+
+  return `/api/categories/${categoryId}`
+}
+
+/**
+ * @summary Upsert a category
+ */
+export const upsertCategory = async (categoryId: string,
+    categoryInput: CategoryInput, options?: RequestInit): Promise<Category> => {
+
+  return customFetch<Category>(getUpsertCategoryUrl(categoryId),
+  {
+    ...options,
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      categoryInput,)
+  }
+);}
+
+
+
+
+export const getUpsertCategoryMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof upsertCategory>>, TError,{categoryId: string;data: BodyType<CategoryInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof upsertCategory>>, TError,{categoryId: string;data: BodyType<CategoryInput>}, TContext> => {
+
+const mutationKey = ['upsertCategory'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof upsertCategory>>, {categoryId: string;data: BodyType<CategoryInput>}> = (props) => {
+          const {categoryId,data} = props ?? {};
+
+          return  upsertCategory(categoryId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type UpsertCategoryMutationResult = NonNullable<Awaited<ReturnType<typeof upsertCategory>>>
+    export type UpsertCategoryMutationBody = BodyType<CategoryInput>
+    export type UpsertCategoryMutationError = ErrorType<void>
+
+    /**
+ * @summary Upsert a category
+ */
+export const useUpsertCategory = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof upsertCategory>>, TError,{categoryId: string;data: BodyType<CategoryInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof upsertCategory>>,
+        TError,
+        {categoryId: string;data: BodyType<CategoryInput>},
+        TContext
+      > => {
+      return useMutation(getUpsertCategoryMutationOptions(options));
+    }
+
+export const getDeleteCategoryUrl = (categoryId: string,) => {
+
+
+
+
+  return `/api/categories/${categoryId}`
+}
+
+/**
+ * @summary Delete a category
+ */
+export const deleteCategory = async (categoryId: string, options?: RequestInit): Promise<void> => {
+
+  return customFetch<void>(getDeleteCategoryUrl(categoryId),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+
+export const getDeleteCategoryMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteCategory>>, TError,{categoryId: string}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof deleteCategory>>, TError,{categoryId: string}, TContext> => {
+
+const mutationKey = ['deleteCategory'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof deleteCategory>>, {categoryId: string}> = (props) => {
+          const {categoryId} = props ?? {};
+
+          return  deleteCategory(categoryId,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type DeleteCategoryMutationResult = NonNullable<Awaited<ReturnType<typeof deleteCategory>>>
+
+    export type DeleteCategoryMutationError = ErrorType<void>
+
+    /**
+ * @summary Delete a category
+ */
+export const useDeleteCategory = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteCategory>>, TError,{categoryId: string}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof deleteCategory>>,
+        TError,
+        {categoryId: string},
+        TContext
+      > => {
+      return useMutation(getDeleteCategoryMutationOptions(options));
     }
 
