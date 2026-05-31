@@ -1,0 +1,62 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "cq9tmqEj8RdMMW_zdHoyf"
+uri = "file://artifacts/cloutr/public/images/collection-1.png"
+type = "image"
+title = "Curated fashion collection"
+
+[[generated]]
+id = "qqr4hsZHvJe-ge8qDIwrC"
+uri = "file://artifacts/cloutr/public/images/product-1.png"
+type = "image"
+title = "Aesthetic beauty product"
+
+[[generated]]
+id = "nbjmT9YaCDFQ9Awp5LAo5"
+uri = "file://artifacts/cloutr/public/images/product-2.png"
+type = "image"
+title = "Trendy fashion accessory"
+
+[[generated]]
+id = "2ve_ZUPTMlAj0RI3oh0Rh"
+uri = "file://artifacts/cloutr/public/images/blog-1.png"
+type = "image"
+title = "Blog featured image"
+
+[[generated]]
+id = "vvRBBBpMJa-0fj4n7IxgR"
+uri = "file://artifacts/cloutr/public/images/cat-fashion.png"
+type = "image"
+title = "Fashion category icon"
+
+[[generated]]
+id = "GSDd0FYnNPbb8yJPVGu-B"
+uri = "file://artifacts/cloutr/public/images/cat-home.png"
+type = "image"
+title = "Home category icon"
+
+[[generated]]
+id = "pin-_ZoTuH-lFlxbxTC-F"
+uri = "file://artifacts/cloutr/public/images/product-3.png"
+type = "image"
+title = "Aesthetic candles product"
+
+[[generated]]
+id = "jgJ_giJBFDBa0TnGcK84n"
+uri = "file://artifacts/cloutr/public/images/product-4.png"
+type = "image"
+title = "Minimalist gold jewelry"
+
+[[generated]]
+id = "64DVMlEVSXvmXZMhLhknL"
+uri = "file://artifacts/cloutr/public/images/product-5.png"
+type = "image"
+title = "Cozy lounge wear"
+
+[[generated]]
+id = "fGepJjRGHZvLVsNhRpq9b"
+uri = "file://artifacts/cloutr/public/images/product-6.png"
+type = "image"
+title = "Stylish sunglasses"

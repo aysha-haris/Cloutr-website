@@ -1,0 +1,261 @@
+# CLOUTR Website Design Prompt
+
+Create a modern, Pinterest-inspired affiliate marketing website for a brand called CLOUTR.
+
+## Brand Overview
+
+CLOUTR is a feminine lifestyle discovery brand that curates trending products, fashion finds, accessories, home essentials, beauty products, gifts, and everyday recommendations.
+
+The website earns through affiliate marketing, but should never feel like a generic affiliate website.
+
+The goal is to create a trustworthy, visually appealing product discovery experience where visitors enjoy browsing curated collections and recommendations.
+
+Target audience:
+
+* Girls aged 18–35
+* Women interested in fashion and lifestyle
+* Pinterest users
+* Instagram users
+* Online shoppers
+* Trend-conscious consumers
+
+The brand should feel:
+
+* Trustworthy
+* Feminine
+* Trendy
+* Modern
+* Friendly
+* Curated
+* Aesthetic
+
+Avoid corporate or tech-startup aesthetics.
+
+---
+
+## Visual Style
+
+Design inspiration:
+
+* Pinterest
+* Etsy
+* Glossier
+* Modern lifestyle blogs
+
+The website should feel like a premium Pinterest board mixed with a curated shopping magazine.
+
+Use:
+
+* Soft lavender purple
+* Soft pink accents
+* Coral highlights
+* Warm cream backgrounds
+* Subtle gradients
+
+Avoid:
+
+* Gaming aesthetics
+* Retro arcade styles
+* Heavy black shadows
+* Thick black outlines
+* Harsh contrasts
+* Corporate blue themes
+
+---
+
+## Typography
+
+Headings:
+
+* Outfit
+  or
+* Sora
+
+Body:
+
+* Inter
+  or
+* Plus Jakarta Sans
+
+Typography should feel clean, modern, feminine, and highly readable.
+
+---
+
+## Design System
+
+Use:
+
+* Bento grid layouts
+* Rounded corners (16px–24px)
+* Soft shadows
+* Clean spacing
+* Card-based browsing
+* Smooth hover effects
+* Subtle animations
+
+Cards should feel playful but premium.
+
+The design should prioritize visual browsing.
+
+---
+
+## Homepage Structure
+
+### Hero Section
+
+Large welcoming hero.
+
+Headline example:
+
+"Discover Trending Finds You'll Actually Love"
+
+Subheadline:
+
+"Curated fashion, accessories, beauty, and lifestyle picks for modern women."
+
+Primary CTA:
+"Explore Trending Finds"
+
+Secondary CTA:
+"Browse Categories"
+
+Include soft cloud-inspired decorative elements that subtly reference the CLOUTR logo.
+
+---
+
+### Featured Categories Section
+
+Display categories in a bento grid.
+
+Categories:
+
+* Fashion
+* Accessories
+* Beauty
+* Home
+* Gifts
+* Trending Finds
+
+Each category card should contain:
+
+* Category image
+* Short description
+* Hover interaction
+
+---
+
+### Trending Products Section
+
+Show product cards featuring:
+
+* Product image
+* Product title
+* Rating
+* Price
+* Affiliate button
+
+Design should feel premium and Pinterest-inspired.
+
+---
+
+### Curated Collections Section
+
+Large collection cards such as:
+
+* 15 Cute Summer Dresses Under $40
+* Amazon Finds Every Girl Needs
+* Best Home Decor Picks
+* Trending Accessories This Month
+* Self-Care Essentials
+
+These collections should be visually emphasized because they will perform well on Pinterest.
+
+---
+
+### Latest Articles Section
+
+Display blog cards.
+
+Examples:
+
+* Best Summer Fashion Trends
+* Must-Have Desk Accessories
+* Home Essentials Worth Buying
+* Affordable Beauty Finds
+
+SEO-friendly layout.
+
+---
+
+### Email Newsletter Section
+
+Headline:
+
+"Get Weekly Trending Finds"
+
+Description:
+
+"Join thousands of readers discovering new fashion, beauty, and lifestyle favorites every week."
+
+Simple email signup form.
+
+---
+
+### Footer
+
+Include:
+
+* About
+* Categories
+* Blog
+* Contact
+* Privacy Policy
+* Affiliate Disclosure
+
+---
+
+## Blog Design
+
+Create a beautiful editorial layout.
+
+Features:
+
+* Large featured image
+* Sticky table of contents
+* Pinterest share buttons
+* Product recommendation boxes
+* Related posts
+* Mobile-first design
+
+Optimize for SEO.
+
+---
+
+## Product Card Design
+
+Each product card should include:
+
+* Large product image
+* Product title
+* Star rating
+* Price
+* "View on Amazon" button
+
+Cards should be elegant and highly clickable.
+
+---
+
+## User Experience
+
+Priorities:
+
+1. Mobile-first
+2. Fast loading
+3. Pinterest-friendly visuals
+4. Easy product discovery
+5. High affiliate conversion
+6. SEO-friendly structure
+
+The entire website should feel like a curated lifestyle destination rather than a traditional affiliate marketing website.
+
+Create a premium, feminine, modern experience that aligns with the CLOUTR cloud-inspired brand identity.
