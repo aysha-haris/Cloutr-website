@@ -53,20 +53,28 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Featured Categories - Bento Grid */}
+      {/* Featured Categories - Bento Grid (desktop) / Horizontal Carousel (mobile) */}
       <section className="py-20 bg-background">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl md:text-4xl font-serif font-bold text-center mb-12">Shop by Category</h2>
-          
-          <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6 max-w-6xl mx-auto auto-rows-[240px]">
+
+          {/* Mobile: horizontal snap carousel */}
+          <div className="flex md:hidden gap-4 overflow-x-auto snap-x snap-mandatory pb-4 -mx-4 px-4 scrollbar-hide">
+            {CATEGORIES.map((cat, i) => (
+              <div key={cat.id} className="snap-center shrink-0 w-[72vw] h-[260px]">
+                <CategoryCard category={cat} index={i} className="h-full" />
+              </div>
+            ))}
+          </div>
+
+          {/* Desktop: bento grid */}
+          <div className="hidden md:grid md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6 max-w-6xl mx-auto auto-rows-[240px]">
             {CATEGORIES.map((cat, i) => {
-              // Create bento grid layout
               let className = "";
               if (i === 0) className = "md:col-span-2 md:row-span-2";
               else if (i === 1 || i === 2) className = "md:col-span-1 md:row-span-1";
               else if (i === 3) className = "md:col-span-2 md:row-span-1 lg:col-span-2 lg:row-span-1";
               else className = "md:col-span-1 md:row-span-1";
-
               return (
                 <CategoryCard key={cat.id} category={cat} index={i} className={`h-full ${className}`} />
               );
