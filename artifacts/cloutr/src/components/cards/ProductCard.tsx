@@ -83,20 +83,20 @@ export default function ProductCard({ product, index = 0 }: ProductCardProps) {
           </button>
         </div>
 
-        <CardContent className="p-5 flex flex-col flex-grow">
+        <CardContent className="p-4 flex flex-col flex-grow">
           <div className="flex items-center gap-1 mb-2">
-            <Star className="w-3.5 h-3.5 fill-accent text-accent" />
+            <Star className="w-3 h-3 fill-accent text-accent" />
             <span className="text-xs font-medium text-muted-foreground">{product.rating}</span>
           </div>
-          <h3 className="font-medium text-foreground text-sm leading-tight mb-2 line-clamp-2 flex-grow">
+          <h3 className="font-medium text-foreground text-sm leading-tight mb-3 line-clamp-2 flex-grow">
             {product.title}
           </h3>
-          <div className="flex items-center justify-between mt-auto pt-4">
-            <span className="font-semibold text-foreground">${product.price.toFixed(2)}</span>
+          <div className="mt-auto pt-3 flex flex-col gap-2">
+            <span className="font-semibold text-foreground text-sm">${product.price.toFixed(2)}</span>
             <Button
               variant="outline"
               size="sm"
-              className="rounded-full text-xs border-primary/20 text-primary hover:bg-primary hover:text-primary-foreground transition-colors"
+              className="w-full rounded-full text-xs border-primary/20 text-primary hover:bg-primary hover:text-primary-foreground transition-colors"
               onClick={(e) => {
                 e.stopPropagation();
                 window.open("#", "_blank");
