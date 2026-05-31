@@ -10,6 +10,8 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: affiliate-links
+    description: Affiliate link management
 paths:
   /healthz:
     get:
@@ -24,6 +26,65 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /affiliate-links:
+    get:
+      operationId: getAffiliateLinks
+      tags: [affiliate-links]
+      summary: Get all affiliate links
+      description: Returns all configured affiliate links keyed by productId
+      responses:
+        "200":
+          description: All affiliate links
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/AffiliateLink"
+
+  /affiliate-links/{productId}:
+    put:
+      operationId: upsertAffiliateLink
+      tags: [affiliate-links]
+      summary: Upsert an affiliate link for a product
+      parameters:
+        - name: productId
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AffiliateLinkInput"
+      responses:
+        "200":
+          description: Upserted affiliate link
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AffiliateLink"
+        "400":
+          description: Invalid input
+    delete:
+      operationId: deleteAffiliateLink
+      tags: [affiliate-links]
+      summary: Delete an affiliate link for a product
+      parameters:
+        - name: productId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted successfully
+        "404":
+          description: Not found
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +95,21 @@ components:
       required:
         - status
 
+    AffiliateLink:
+      type: object
+      required: [productId, url]
+      properties:
+        productId:
+          type: integer
+        url:
+          type: string
+        updatedAt:
+          type: ["string", "null"]
+
+    AffiliateLinkInput:
+      type: object
+      required: [url]
+      properties:
+        url:
+          type: string
+          minLength: 1

@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { useBoard } from "@/lib/BoardContext";
 import { useToast } from "@/hooks/use-toast";
-import { getAffiliateLink } from "@/lib/affiliateStore";
+import { useGetAffiliateLinks, getGetAffiliateLinksQueryKey } from "@workspace/api-client-react";
 
 interface ProductCardProps {
   product: {
@@ -22,7 +22,11 @@ export default function ProductCard({ product, index = 0 }: ProductCardProps) {
   const { isSaved, saveItem, removeItem } = useBoard();
   const { toast } = useToast();
   const saved = isSaved(`product-${product.id}`);
-  const affiliateUrl = getAffiliateLink(product.id);
+
+  const { data: links = [] } = useGetAffiliateLinks({
+    query: { queryKey: getGetAffiliateLinksQueryKey(), staleTime: 60_000 },
+  });
+  const affiliateUrl = links.find((l) => l.productId === product.id)?.url || "";
 
   const handleSave = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -83,6 +87,12 @@ export default function ProductCard({ product, index = 0 }: ProductCardProps) {
               )}
             </AnimatePresence>
           </button>
+
+          {affiliateUrl && (
+            <span className="absolute top-3 left-3 text-[9px] font-bold uppercase tracking-wider bg-emerald-500 text-white px-2 py-0.5 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+              Linked
+            </span>
+          )}
         </div>
 
         <CardContent className="p-4 flex flex-col flex-grow">
