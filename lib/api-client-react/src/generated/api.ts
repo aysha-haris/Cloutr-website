@@ -46,7 +46,6 @@ export const getHealthCheckUrl = () => {
 }
 
 /**
- * Returns server health status
  * @summary Health check
  */
 export const healthCheck = async ( options?: RequestInit): Promise<HealthStatus> => {
@@ -124,7 +123,6 @@ export const getGetAffiliateLinksUrl = () => {
 }
 
 /**
- * Returns all configured affiliate links keyed by productId
  * @summary Get all affiliate links
  */
 export const getAffiliateLinks = async ( options?: RequestInit): Promise<AffiliateLink[]> => {
@@ -202,7 +200,7 @@ export const getUpsertAffiliateLinkUrl = (productId: number,) => {
 }
 
 /**
- * @summary Upsert an affiliate link for a product
+ * @summary Upsert an affiliate link and/or price override for a product
  */
 export const upsertAffiliateLink = async (productId: number,
     affiliateLinkInput: AffiliateLinkInput, options?: RequestInit): Promise<AffiliateLink> => {
@@ -252,7 +250,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
     export type UpsertAffiliateLinkMutationError = ErrorType<void>
 
     /**
- * @summary Upsert an affiliate link for a product
+ * @summary Upsert an affiliate link and/or price override for a product
  */
 export const useUpsertAffiliateLink = <TError = ErrorType<void>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof upsertAffiliateLink>>, TError,{productId: number;data: BodyType<AffiliateLinkInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
@@ -274,7 +272,7 @@ export const getDeleteAffiliateLinkUrl = (productId: number,) => {
 }
 
 /**
- * @summary Delete an affiliate link for a product
+ * @summary Delete overrides for a product
  */
 export const deleteAffiliateLink = async (productId: number, options?: RequestInit): Promise<void> => {
 
@@ -322,7 +320,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
     export type DeleteAffiliateLinkMutationError = ErrorType<void>
 
     /**
- * @summary Delete an affiliate link for a product
+ * @summary Delete overrides for a product
  */
 export const useDeleteAffiliateLink = <TError = ErrorType<void>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteAffiliateLink>>, TError,{productId: number}, TContext>, request?: SecondParameter<typeof customFetch>}

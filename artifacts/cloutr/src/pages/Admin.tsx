@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { motion } from "framer-motion";
-import { Lock, Unlock, ExternalLink, Check, Trash2, Save, ShieldCheck, Loader2 } from "lucide-react";
+import { Lock, Unlock, ExternalLink, Check, Trash2, Save, ShieldCheck, Loader2, DollarSign } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { PRODUCTS } from "@/lib/data";
@@ -26,6 +26,11 @@ function isValidAmazonUrl(url: string): boolean {
   }
 }
 
+interface Draft {
+  url: string;
+  price: string;
+}
+
 export default function Admin() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
@@ -33,7 +38,7 @@ export default function Admin() {
   const [authed, setAuthed] = useState(() => isAdminAuthed());
   const [password, setPassword] = useState("");
   const [passwordError, setPasswordError] = useState(false);
-  const [drafts, setDrafts] = useState<Record<number, string>>({});
+  const [drafts, setDrafts] = useState<Record<number, Draft>>({});
   const [saved, setSaved] = useState<Record<number, boolean>>({});
 
   const { data: links = [], isLoading } = useGetAffiliateLinks({
@@ -49,7 +54,10 @@ export default function Admin() {
         const next = { ...prev };
         links.forEach((l) => {
           if (!(l.productId in next)) {
-            next[l.productId] = l.url;
+            next[l.productId] = {
+              url: l.url,
+              price: l.price != null ? String(l.price) : "",
+            };
           }
         });
         return next;
@@ -75,8 +83,17 @@ export default function Admin() {
     },
   });
 
-  const getLinkUrl = (productId: number) =>
-    links.find((l) => l.productId === productId)?.url || "";
+  const getLink = (productId: number) => links.find((l) => l.productId === productId);
+
+  const getDraft = (productId: number): Draft =>
+    drafts[productId] ?? { url: getLink(productId)?.url ?? "", price: getLink(productId)?.price != null ? String(getLink(productId)!.price) : "" };
+
+  const setDraftField = (productId: number, field: keyof Draft, value: string) => {
+    setDrafts((prev) => ({
+      ...prev,
+      [productId]: { ...getDraft(productId), ...prev[productId], [field]: value },
+    }));
+  };
 
   const handleLogin = () => {
     if (password === ADMIN_PASSWORD) {
@@ -90,24 +107,34 @@ export default function Admin() {
   };
 
   const handleSave = async (productId: number) => {
-    const url = drafts[productId] || "";
-    if (!isValidAmazonUrl(url)) {
+    const draft = getDraft(productId);
+    const url = draft.url.trim();
+    const priceRaw = draft.price.trim();
+    const price = priceRaw ? parseFloat(priceRaw) : null;
+
+    if (url && !isValidAmazonUrl(url)) {
       toast({ description: "Please enter a valid Amazon URL.", variant: "destructive" });
       return;
     }
-    if (!url) {
+    if (priceRaw && (isNaN(price!) || price! <= 0)) {
+      toast({ description: "Please enter a valid price (e.g. 29.99).", variant: "destructive" });
+      return;
+    }
+
+    if (!url && price == null) {
       handleClear(productId);
       return;
     }
+
     upsert.mutate(
-      { productId, data: { url } },
+      { productId, data: { url: url || "", price } },
       {
         onSuccess: () => {
           setSaved((prev) => ({ ...prev, [productId]: true }));
           setTimeout(() => setSaved((prev) => ({ ...prev, [productId]: false })), 2000);
-          toast({ description: "Affiliate link saved!" });
+          toast({ description: "Saved!" });
         },
-        onError: () => toast({ description: "Failed to save link.", variant: "destructive" }),
+        onError: () => toast({ description: "Failed to save.", variant: "destructive" }),
       }
     );
   };
@@ -117,10 +144,10 @@ export default function Admin() {
       { productId },
       {
         onSuccess: () => {
-          setDrafts((prev) => ({ ...prev, [productId]: "" }));
-          toast({ description: "Link removed." });
+          setDrafts((prev) => ({ ...prev, [productId]: { url: "", price: "" } }));
+          toast({ description: "Overrides removed." });
         },
-        onError: () => toast({ description: "Failed to remove link.", variant: "destructive" }),
+        onError: () => toast({ description: "Failed to remove.", variant: "destructive" }),
       }
     );
   };
@@ -128,14 +155,18 @@ export default function Admin() {
   const handleSaveAll = () => {
     let count = 0;
     PRODUCTS.forEach((p) => {
-      const url = drafts[p.id] || "";
-      if (!url || !isValidAmazonUrl(url)) return;
-      upsert.mutate({ productId: p.id, data: { url } });
+      const draft = getDraft(p.id);
+      const url = draft.url.trim();
+      const priceRaw = draft.price.trim();
+      const price = priceRaw ? parseFloat(priceRaw) : null;
+      if (!url && price == null) return;
+      if (url && !isValidAmazonUrl(url)) return;
+      upsert.mutate({ productId: p.id, data: { url: url || "", price } });
       count++;
     });
     setTimeout(() => {
       queryClient.invalidateQueries({ queryKey: getGetAffiliateLinksQueryKey() });
-      toast({ description: `${count} affiliate links saved.` });
+      toast({ description: `${count} product${count !== 1 ? "s" : ""} saved.` });
     }, 300);
   };
 
@@ -164,13 +195,11 @@ export default function Admin() {
               className={`h-11 rounded-full text-center border-primary/20 focus-visible:ring-primary/30 transition-all ${
                 passwordError ? "border-red-400 bg-red-50 animate-pulse" : ""
               }`}
-              data-testid="input-admin-password"
             />
             {passwordError && <p className="text-xs text-red-500">Incorrect password. Try again.</p>}
             <Button
               onClick={handleLogin}
               className="h-11 rounded-full bg-primary hover:bg-primary/90 text-white"
-              data-testid="button-admin-login"
             >
               Sign In
             </Button>
@@ -191,10 +220,10 @@ export default function Admin() {
                 Admin Panel
               </div>
               <h1 className="font-serif text-3xl md:text-4xl font-bold text-foreground mb-1">
-                Affiliate Link Manager
+                Product Manager
               </h1>
               <p className="text-muted-foreground text-sm">
-                {isLoading ? "Loading..." : `${configuredCount} of ${PRODUCTS.length} products have affiliate links configured.`}
+                {isLoading ? "Loading..." : `${configuredCount} of ${PRODUCTS.length} products configured.`}
               </p>
             </div>
             <div className="flex gap-2 shrink-0">
@@ -202,7 +231,6 @@ export default function Admin() {
                 onClick={handleSaveAll}
                 disabled={upsert.isPending}
                 className="rounded-full bg-primary hover:bg-primary/90 text-white gap-2 h-10"
-                data-testid="button-save-all"
               >
                 {upsert.isPending ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5" />}
                 Save All
@@ -211,7 +239,6 @@ export default function Admin() {
                 variant="outline"
                 onClick={() => { setAuthed(false); setAdminAuthed(false); }}
                 className="rounded-full border-border text-muted-foreground gap-2 h-10"
-                data-testid="button-logout"
               >
                 <Unlock className="w-3.5 h-3.5" />
                 Sign Out
@@ -225,7 +252,7 @@ export default function Admin() {
         <div className="bg-amber-50 border border-amber-200 rounded-2xl px-5 py-3 mb-6 text-sm text-amber-800 flex items-start gap-3">
           <span className="mt-0.5 shrink-0">💡</span>
           <span>
-            Paste your Amazon affiliate URLs below. Each product's "View on Amazon" button will use your tracked link. Links are now stored permanently in the database.
+            Set the <strong>price</strong> shown on site and your <strong>Amazon affiliate URL</strong> for each product. Leave either blank to keep the default. Changes are saved to the database instantly.
           </span>
         </div>
 
@@ -236,11 +263,14 @@ export default function Admin() {
         ) : (
           <div className="grid grid-cols-1 gap-3">
             {PRODUCTS.map((product, i) => {
-              const currentLink = getLinkUrl(product.id);
-              const draft = drafts[product.id] ?? currentLink;
-              const isDirty = draft !== currentLink;
-              const hasLink = !!currentLink;
-              const isValid = isValidAmazonUrl(draft);
+              const link = getLink(product.id);
+              const draft = getDraft(product.id);
+              const savedUrl = link?.url ?? "";
+              const savedPrice = link?.price != null ? String(link.price) : "";
+              const isDirty = draft.url !== savedUrl || draft.price !== savedPrice;
+              const hasOverride = !!link;
+              const isValidUrl = isValidAmazonUrl(draft.url);
+              const displayPrice = link?.price != null ? link.price : product.price;
 
               return (
                 <motion.div
@@ -249,8 +279,8 @@ export default function Admin() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.3, delay: i * 0.025 }}
                   className="bg-card border border-border rounded-2xl p-4 flex flex-col sm:flex-row gap-4 items-start sm:items-center"
-                  data-testid={`row-product-${product.id}`}
                 >
+                  {/* Product info */}
                   <div className="flex items-center gap-3 shrink-0">
                     <div className="relative">
                       <img
@@ -259,30 +289,54 @@ export default function Admin() {
                         className="w-12 h-12 rounded-xl object-cover bg-muted"
                       />
                       <span className={`absolute -top-1 -right-1 w-3 h-3 rounded-full border-2 border-white ${
-                        hasLink ? "bg-emerald-400" : "bg-muted-foreground/30"
+                        hasOverride ? "bg-emerald-400" : "bg-muted-foreground/30"
                       }`} />
                     </div>
                     <div className="min-w-0">
-                      <p className="font-medium text-sm text-foreground truncate max-w-[180px]">{product.title}</p>
-                      <p className="text-xs text-muted-foreground capitalize">{product.category} · ${product.price}</p>
+                      <p className="font-medium text-sm text-foreground truncate max-w-[160px]">{product.title}</p>
+                      <p className="text-xs text-muted-foreground capitalize">
+                        {product.category} ·{" "}
+                        <span className={link?.price != null ? "text-primary font-semibold" : ""}>
+                          ${displayPrice.toFixed(2)}
+                        </span>
+                        {link?.price != null && (
+                          <span className="ml-1 text-muted-foreground/60 line-through">${product.price.toFixed(2)}</span>
+                        )}
+                      </p>
                     </div>
                   </div>
 
-                  <div className="flex-1 flex gap-2 w-full sm:w-auto">
+                  {/* Inputs */}
+                  <div className="flex-1 flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
+                    {/* Price override */}
+                    <div className="relative w-full sm:w-28 shrink-0">
+                      <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground pointer-events-none" />
+                      <Input
+                        type="number"
+                        min="0"
+                        step="0.01"
+                        value={draft.price}
+                        onChange={(e) => setDraftField(product.id, "price", e.target.value)}
+                        onKeyDown={(e) => e.key === "Enter" && handleSave(product.id)}
+                        placeholder={product.price.toFixed(2)}
+                        className="h-10 rounded-full text-xs pl-8 border-primary/20 focus-visible:ring-primary/30"
+                      />
+                    </div>
+
+                    {/* Affiliate URL */}
                     <div className="flex-1 relative">
                       <Input
-                        value={draft}
-                        onChange={(e) => setDrafts((prev) => ({ ...prev, [product.id]: e.target.value }))}
+                        value={draft.url}
+                        onChange={(e) => setDraftField(product.id, "url", e.target.value)}
                         onKeyDown={(e) => e.key === "Enter" && handleSave(product.id)}
-                        placeholder="https://www.amazon.com/dp/... or amzn.to/..."
+                        placeholder="https://www.amazon.com/dp/..."
                         className={`h-10 rounded-full text-xs pr-8 border-primary/20 focus-visible:ring-primary/30 ${
-                          draft && !isValid ? "border-red-300 bg-red-50" : ""
+                          draft.url && !isValidUrl ? "border-red-300 bg-red-50" : ""
                         }`}
-                        data-testid={`input-affiliate-${product.id}`}
                       />
-                      {currentLink && !isDirty && (
+                      {savedUrl && draft.url === savedUrl && (
                         <a
-                          href={currentLink}
+                          href={savedUrl}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-primary"
@@ -293,6 +347,7 @@ export default function Admin() {
                       )}
                     </div>
 
+                    {/* Save */}
                     <Button
                       size="sm"
                       onClick={() => handleSave(product.id)}
@@ -302,19 +357,19 @@ export default function Admin() {
                           ? "bg-emerald-500 hover:bg-emerald-500 text-white"
                           : "bg-primary hover:bg-primary/90 text-white"
                       }`}
-                      data-testid={`button-save-${product.id}`}
                     >
                       {saved[product.id] ? <Check className="w-3.5 h-3.5" /> : <Save className="w-3.5 h-3.5" />}
                     </Button>
 
-                    {hasLink && (
+                    {/* Clear */}
+                    {hasOverride && (
                       <Button
                         size="sm"
                         variant="ghost"
                         onClick={() => handleClear(product.id)}
                         disabled={remove.isPending}
                         className="rounded-full h-10 w-10 p-0 text-muted-foreground hover:text-red-500 hover:bg-red-50 shrink-0"
-                        data-testid={`button-clear-${product.id}`}
+                        title="Remove overrides"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </Button>

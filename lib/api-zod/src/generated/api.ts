@@ -9,7 +9,6 @@ import * as zod from 'zod';
 
 
 /**
- * Returns server health status
  * @summary Health check
  */
 export const HealthCheckResponse = zod.object({
@@ -18,40 +17,39 @@ export const HealthCheckResponse = zod.object({
 
 
 /**
- * Returns all configured affiliate links keyed by productId
  * @summary Get all affiliate links
  */
 export const GetAffiliateLinksResponseItem = zod.object({
   "productId": zod.number(),
   "url": zod.string(),
+  "price": zod.number().nullish(),
   "updatedAt": zod.string().nullish()
 })
 export const GetAffiliateLinksResponse = zod.array(GetAffiliateLinksResponseItem)
 
 
 /**
- * @summary Upsert an affiliate link for a product
+ * @summary Upsert an affiliate link and/or price override for a product
  */
 export const UpsertAffiliateLinkParams = zod.object({
   "productId": zod.coerce.number()
 })
 
-
-
-
 export const UpsertAffiliateLinkBody = zod.object({
-  "url": zod.string().min(1)
+  "url": zod.string().optional(),
+  "price": zod.number().nullish()
 })
 
 export const UpsertAffiliateLinkResponse = zod.object({
   "productId": zod.number(),
   "url": zod.string(),
+  "price": zod.number().nullish(),
   "updatedAt": zod.string().nullish()
 })
 
 
 /**
- * @summary Delete an affiliate link for a product
+ * @summary Delete overrides for a product
  */
 export const DeleteAffiliateLinkParams = zod.object({
   "productId": zod.coerce.number()

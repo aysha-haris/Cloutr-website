@@ -10,5 +10,7 @@ export interface AffiliateLink {
   productId: number;
   url: string;
   /** @nullable */
+  price?: number | null;
+  /** @nullable */
   updatedAt?: string | null;
 }

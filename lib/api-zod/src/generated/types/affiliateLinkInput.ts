@@ -7,6 +7,7 @@
  */
 
 export interface AffiliateLinkInput {
-  /** @minLength 1 */
-  url: string;
+  url?: string;
+  /** @nullable */
+  price?: number | null;
 }

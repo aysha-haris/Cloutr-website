@@ -11,9 +11,16 @@ import {
 
 const router: IRouter = Router();
 
+function serializeRow(row: typeof affiliateLinksTable.$inferSelect) {
+  return {
+    ...row,
+    updatedAt: row.updatedAt instanceof Date ? row.updatedAt.toISOString() : row.updatedAt,
+  };
+}
+
 router.get("/affiliate-links", async (req, res): Promise<void> => {
   const rows = await db.select().from(affiliateLinksTable);
-  res.json(GetAffiliateLinksResponse.parse(rows));
+  res.json(GetAffiliateLinksResponse.parse(rows.map(serializeRow)));
 });
 
 router.put("/affiliate-links/:productId", async (req, res): Promise<void> => {
@@ -29,16 +36,22 @@ router.put("/affiliate-links/:productId", async (req, res): Promise<void> => {
     return;
   }
 
+  const values = {
+    productId: params.data.productId,
+    url: body.data.url ?? "",
+    price: body.data.price ?? null,
+  };
+
   const [row] = await db
     .insert(affiliateLinksTable)
-    .values({ productId: params.data.productId, url: body.data.url })
+    .values(values)
     .onConflictDoUpdate({
       target: affiliateLinksTable.productId,
-      set: { url: body.data.url },
+      set: { url: values.url, price: values.price },
     })
     .returning();
 
-  res.json(UpsertAffiliateLinkResponse.parse(row));
+  res.json(UpsertAffiliateLinkResponse.parse(serializeRow(row)));
 });
 
 router.delete("/affiliate-links/:productId", async (req, res): Promise<void> => {

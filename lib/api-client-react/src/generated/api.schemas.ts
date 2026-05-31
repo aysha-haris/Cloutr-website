@@ -13,11 +13,14 @@ export interface AffiliateLink {
   productId: number;
   url: string;
   /** @nullable */
+  price?: number | null;
+  /** @nullable */
   updatedAt?: string | null;
 }
 
 export interface AffiliateLinkInput {
-  /** @minLength 1 */
-  url: string;
+  url?: string;
+  /** @nullable */
+  price?: number | null;
 }
 

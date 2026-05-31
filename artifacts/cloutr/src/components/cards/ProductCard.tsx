@@ -26,7 +26,10 @@ export default function ProductCard({ product, index = 0 }: ProductCardProps) {
   const { data: links = [] } = useGetAffiliateLinks({
     query: { queryKey: getGetAffiliateLinksQueryKey(), staleTime: 60_000 },
   });
-  const affiliateUrl = links.find((l) => l.productId === product.id)?.url || "";
+
+  const link = links.find((l) => l.productId === product.id);
+  const affiliateUrl = link?.url || "";
+  const displayPrice = link?.price != null ? link.price : product.price;
 
   const handleSave = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -40,7 +43,7 @@ export default function ProductCard({ product, index = 0 }: ProductCardProps) {
         type: "product",
         title: product.title,
         image: product.image,
-        price: product.price,
+        price: displayPrice,
         rating: product.rating,
       });
       toast({ description: "Saved to your board!" });
@@ -104,7 +107,12 @@ export default function ProductCard({ product, index = 0 }: ProductCardProps) {
             {product.title}
           </h3>
           <div className="mt-auto pt-3 flex flex-col gap-2">
-            <span className="font-semibold text-foreground text-sm">${product.price.toFixed(2)}</span>
+            <div className="flex items-baseline gap-2">
+              <span className="font-semibold text-foreground text-sm">${displayPrice.toFixed(2)}</span>
+              {link?.price != null && (
+                <span className="text-xs text-muted-foreground line-through">${product.price.toFixed(2)}</span>
+              )}
+            </div>
             <Button
               variant="outline"
               size="sm"
