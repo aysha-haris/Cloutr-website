@@ -1,7 +1,9 @@
-import { motion } from "framer-motion";
-import { Star } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Star, Bookmark, BookmarkCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { useBoard } from "@/lib/BoardContext";
+import { useToast } from "@/hooks/use-toast";
 
 interface ProductCardProps {
   product: {
@@ -10,11 +12,35 @@ interface ProductCardProps {
     price: number;
     rating: number;
     image: string;
+    category?: string;
   };
   index?: number;
 }
 
 export default function ProductCard({ product, index = 0 }: ProductCardProps) {
+  const { isSaved, saveItem, removeItem } = useBoard();
+  const { toast } = useToast();
+  const saved = isSaved(`product-${product.id}`);
+
+  const handleSave = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    const id = `product-${product.id}`;
+    if (saved) {
+      removeItem(id);
+      toast({ description: "Removed from your board." });
+    } else {
+      saveItem({
+        id,
+        type: "product",
+        title: product.title,
+        image: product.image,
+        price: product.price,
+        rating: product.rating,
+      });
+      toast({ description: "Saved to your board!" });
+    }
+  };
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -22,16 +48,41 @@ export default function ProductCard({ product, index = 0 }: ProductCardProps) {
       viewport={{ once: true }}
       transition={{ duration: 0.5, delay: index * 0.1 }}
       whileHover={{ y: -5 }}
+      data-testid={`card-product-${product.id}`}
     >
       <Card className="overflow-hidden border-none shadow-sm hover:shadow-lg transition-all duration-300 rounded-[20px] bg-card h-full flex flex-col group cursor-pointer">
         <div className="relative aspect-[3/4] overflow-hidden bg-muted">
-          <img 
-            src={product.image} 
+          <img
+            src={product.image}
             alt={product.title}
             className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
           />
           <div className="absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+
+          <button
+            onClick={handleSave}
+            data-testid={`button-save-product-${product.id}`}
+            className={`absolute top-3 right-3 w-9 h-9 rounded-full flex items-center justify-center backdrop-blur-sm transition-all duration-300 shadow-md
+              ${saved
+                ? "bg-primary text-white opacity-100 scale-100"
+                : "bg-white/80 text-primary opacity-0 group-hover:opacity-100 scale-90 group-hover:scale-100"
+              }`}
+            aria-label={saved ? "Remove from board" : "Save to board"}
+          >
+            <AnimatePresence mode="wait" initial={false}>
+              {saved ? (
+                <motion.span key="saved" initial={{ scale: 0.5 }} animate={{ scale: 1 }} exit={{ scale: 0.5 }}>
+                  <BookmarkCheck className="w-4 h-4" />
+                </motion.span>
+              ) : (
+                <motion.span key="unsaved" initial={{ scale: 0.5 }} animate={{ scale: 1 }} exit={{ scale: 0.5 }}>
+                  <Bookmark className="w-4 h-4" />
+                </motion.span>
+              )}
+            </AnimatePresence>
+          </button>
         </div>
+
         <CardContent className="p-5 flex flex-col flex-grow">
           <div className="flex items-center gap-1 mb-2">
             <Star className="w-3.5 h-3.5 fill-accent text-accent" />
@@ -42,14 +93,15 @@ export default function ProductCard({ product, index = 0 }: ProductCardProps) {
           </h3>
           <div className="flex items-center justify-between mt-auto pt-4">
             <span className="font-semibold text-foreground">${product.price.toFixed(2)}</span>
-            <Button 
-              variant="outline" 
-              size="sm" 
+            <Button
+              variant="outline"
+              size="sm"
               className="rounded-full text-xs border-primary/20 text-primary hover:bg-primary hover:text-primary-foreground transition-colors"
               onClick={(e) => {
                 e.stopPropagation();
-                window.open('#', '_blank');
+                window.open("#", "_blank");
               }}
+              data-testid={`button-amazon-${product.id}`}
             >
               View on Amazon
             </Button>
