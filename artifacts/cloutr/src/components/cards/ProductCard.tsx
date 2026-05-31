@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { useBoard } from "@/lib/BoardContext";
 import { useToast } from "@/hooks/use-toast";
+import { getAffiliateLink } from "@/lib/affiliateStore";
 
 interface ProductCardProps {
   product: {
@@ -21,6 +22,7 @@ export default function ProductCard({ product, index = 0 }: ProductCardProps) {
   const { isSaved, saveItem, removeItem } = useBoard();
   const { toast } = useToast();
   const saved = isSaved(`product-${product.id}`);
+  const affiliateUrl = getAffiliateLink(product.id);
 
   const handleSave = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -99,7 +101,7 @@ export default function ProductCard({ product, index = 0 }: ProductCardProps) {
               className="w-full rounded-full text-xs border-primary/20 text-primary hover:bg-primary hover:text-primary-foreground transition-colors"
               onClick={(e) => {
                 e.stopPropagation();
-                window.open("#", "_blank");
+                window.open(affiliateUrl || "#", "_blank");
               }}
               data-testid={`button-amazon-${product.id}`}
             >

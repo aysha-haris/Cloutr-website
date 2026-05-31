@@ -59,6 +59,9 @@ export default function Footer() {
           <p className="text-xs text-muted-foreground mt-2 max-w-2xl mx-auto">
             CLOUTR is a participant in the Amazon Services LLC Associates Program and other affiliate advertising programs designed to provide a means for sites to earn advertising fees by advertising and linking to affiliated sites.
           </p>
+          <Link href="/admin" className="inline-block mt-4 text-[11px] text-muted-foreground/40 hover:text-muted-foreground transition-colors">
+            Admin
+          </Link>
         </div>
       </div>
     </footer>

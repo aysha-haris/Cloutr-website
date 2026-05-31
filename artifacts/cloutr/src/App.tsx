@@ -13,6 +13,7 @@ import Article from "@/pages/Article";
 import Category from "@/pages/Category";
 import Shop from "@/pages/Shop";
 import Board from "@/pages/Board";
+import Admin from "@/pages/Admin";
 
 const queryClient = new QueryClient();
 
@@ -28,6 +29,7 @@ function Router() {
           <Route path="/blog" component={BlogList} />
           <Route path="/blog/:slug" component={Article} />
           <Route path="/category/:slug" component={Category} />
+          <Route path="/admin" component={Admin} />
           <Route component={NotFound} />
         </Switch>
       </main>
