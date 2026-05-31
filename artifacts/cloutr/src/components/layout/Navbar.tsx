@@ -14,6 +14,11 @@ const NAV_LINKS = [
   { href: "/blog", label: "Blog" },
 ];
 
+const MOBILE_NAV_LINKS = [
+  { href: "/", label: "Dashboard" },
+  ...NAV_LINKS,
+];
+
 export default function Navbar() {
   const { count } = useBoard();
   const [location] = useLocation();
@@ -121,7 +126,7 @@ export default function Navbar() {
             className="md:hidden sticky top-16 z-40 bg-background/95 backdrop-blur-md border-b border-border overflow-hidden"
           >
             <div className="container mx-auto px-4 py-4 flex flex-col gap-1">
-              {NAV_LINKS.map((link) => (
+              {MOBILE_NAV_LINKS.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}

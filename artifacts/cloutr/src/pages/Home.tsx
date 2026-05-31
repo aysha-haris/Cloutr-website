@@ -54,7 +54,7 @@ export default function Home() {
       </section>
 
       {/* Featured Categories - Bento Grid (desktop) / Horizontal Carousel (mobile) */}
-      <section className="py-20 bg-background">
+      <section className="py-10 md:py-20 bg-background">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl md:text-4xl font-serif font-bold text-center mb-12">Shop by Category</h2>
 
@@ -84,7 +84,7 @@ export default function Home() {
       </section>
 
       {/* Trending Products */}
-      <section className="py-20 bg-muted/30">
+      <section className="py-10 md:py-20 bg-muted/30">
         <div className="container mx-auto px-4">
           <div className="flex justify-between items-end mb-10">
             <div>
